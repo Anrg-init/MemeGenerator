@@ -1,7 +1,7 @@
 {
   "bot.name": "MemeGenerate - Memes erstellen",
   "bot.short_description": "Erstelle gratis Memes aus Bildern, GIFs & Stickern. Speichere Favoriten für jeden Chat.",
-  "bot.description": "Erstelle Memes in Sekunden 😂\n\n• Text auf eigene Bilder, GIFs und Sticker setzen\n• Fertige Vorlage wählen, falls du kein Bild hast\n• Favoriten speichern und in jedem Chat per Inline-Modus senden\n\nTippe auf Starten.",
+  "bot.description": "Memes in Sekunden 😂\n• Fotos, GIFs & Vorlagen\n• Inline in jedem Chat senden",
 
   "cmd.start": "Hauptmenü & Meme erstellen",
   "cmd.templates": "Bild- & GIF-Vorlagen durchsuchen",

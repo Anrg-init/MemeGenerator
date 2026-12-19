@@ -1,7 +1,7 @@
 {
   "bot.name": "MemeGenerate - Crea i Envia Mems",
   "bot.short_description": "Crea mems gratis amb imatges, GIFs i stickers. Desa favorits i envia'ls a qualsevol xat.",
-  "bot.description": "Fes mems en segons 😂\n\n• Afegeix text a imatges, GIFs i stickers\n• Tria una plantilla llesta si no tens imatge\n• Desa els favorits i envia'ls a qualsevol xat en mode inline\n\nPrem Inicia per començar.",
+  "bot.description": "Mems en segons 😂\n• Fotos, GIFs i plantilles\n• Envia inline a cada xat",
 
   "cmd.start": "Menú principal i crear mem",
   "cmd.templates": "Explora plantilles d'imatge i GIF",
