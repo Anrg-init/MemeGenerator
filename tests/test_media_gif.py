@@ -41,9 +41,9 @@ def test_is_supported_gif_document(mime: str | None, name: str, expected: bool) 
 @pytest.mark.parametrize(
     ("w", "h", "expected"),
     [
-        (499, 301, (498, 300)),
-        (1920, 1080, (MAX_GIF_DIMENSION, 404)),
-        (900, 1600, (404, MAX_GIF_DIMENSION)),
+        (399, 201, (398, 200)),
+        (1920, 1080, (MAX_GIF_DIMENSION, 270)),
+        (900, 1600, (270, MAX_GIF_DIMENSION)),
         (480, 480, (480, 480)),
     ],
 )
@@ -97,7 +97,7 @@ async def test_create_gif_meme_runs_ffprobe_and_ffmpeg_with_bounded_concurrency(
         with Image.open(overlay_path) as ov:
             assert ov.format == "PNG"
             assert ov.mode == "RGBA"
-            assert ov.size == (720, 360)
+            assert ov.size == (MAX_GIF_DIMENSION, 240)
 
         output_path = Path(args[-1])
         output_path.write_bytes(b"fake-mp4-output")

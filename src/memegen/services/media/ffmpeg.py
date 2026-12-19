@@ -13,7 +13,7 @@ from memegen.services.media.common import (
     render_text_overlay,
 )
 
-MAX_GIF_DIMENSION = 720
+MAX_GIF_DIMENSION = 480
 MAX_GIF_DURATION_SECONDS = 15.0
 MAX_GIF_CONCURRENT_JOBS = 2
 FFPROBE_TIMEOUT_SECONDS = 10.0
