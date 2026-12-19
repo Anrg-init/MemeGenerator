@@ -22,6 +22,7 @@ class MainMenuAction(StrEnum):
     GIF = "gif"
     STICKER = "sticker"
     TEMPLATE = "template"
+    TUTORIAL = "tutorial"
 
 
 class MainMenuCallback(CallbackData, prefix="menu"):
@@ -61,7 +62,7 @@ def tutorial_after_keyboard(lang: str = DEFAULT_LANGUAGE) -> InlineKeyboardMarku
 
 
 def main_menu_keyboard(lang: str = DEFAULT_LANGUAGE) -> InlineKeyboardMarkup:
-    """Build the 4-button main menu shown on /start."""
+    """Build the 5-button main menu shown on /start."""
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
@@ -82,6 +83,12 @@ def main_menu_keyboard(lang: str = DEFAULT_LANGUAGE) -> InlineKeyboardMarkup:
                 InlineKeyboardButton(
                     text=t("menu.btn.template", lang),
                     callback_data=MainMenuCallback(action=MainMenuAction.TEMPLATE).pack(),
+                ),
+            ],
+            [
+                InlineKeyboardButton(
+                    text=t("start.btn.watch_tutorial", lang),
+                    callback_data=MainMenuCallback(action=MainMenuAction.TUTORIAL).pack(),
                 ),
             ],
         ]

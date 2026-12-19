@@ -1,10 +1,14 @@
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from memegen.handlers.menu import on_select_media_mode, on_use_template
+from memegen.handlers.menu import (
+    on_menu_watch_tutorial,
+    on_select_media_mode,
+    on_use_template,
+)
 from memegen.keyboards import MainMenuAction, MainMenuCallback
 from memegen.states import EditorStates
 
@@ -54,3 +58,20 @@ async def test_use_template_clears_state_and_replies() -> None:
     callback.message.answer.assert_awaited_once()
     assert "template type" in callback.message.answer.call_args.args[0].lower()
     assert callback.message.answer.call_args.kwargs["reply_markup"] is not None
+
+
+async def test_menu_watch_tutorial_sends_video() -> None:
+    callback = MagicMock()
+    callback.answer = AsyncMock()
+    callback.message = MagicMock()
+    callback.message.answer_video = AsyncMock()
+    state = AsyncMock()
+
+    with patch("memegen.handlers.start.settings") as mock_settings:
+        mock_settings.tutorial_video_file_id = "BAAC_MENU_TUTORIAL"
+        await on_menu_watch_tutorial(callback=callback, state=state, bot=None, lang="en")
+
+    state.clear.assert_awaited_once()
+    callback.answer.assert_awaited_once()
+    callback.message.answer_video.assert_awaited_once()
+    assert callback.message.answer_video.call_args.kwargs["video"] == "BAAC_MENU_TUTORIAL"

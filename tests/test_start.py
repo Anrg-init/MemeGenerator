@@ -86,12 +86,14 @@ async def test_cmd_start_registers_user_and_replies_with_4_buttons() -> None:
         "🎞 GIF meme",
         "😀 Sticker meme",
         "📚 Use template",
+        "🎬 Watch Tutorial",
     ]
     assert [btn.callback_data for btn in buttons] == [
         MainMenuCallback(action=MainMenuAction.IMAGE).pack(),
         MainMenuCallback(action=MainMenuAction.GIF).pack(),
         MainMenuCallback(action=MainMenuAction.STICKER).pack(),
         MainMenuCallback(action=MainMenuAction.TEMPLATE).pack(),
+        MainMenuCallback(action=MainMenuAction.TUTORIAL).pack(),
     ]
 
 
@@ -242,6 +244,7 @@ async def test_onboarding_create_meme_opens_main_menu() -> None:
         MainMenuCallback(action=MainMenuAction.GIF).pack(),
         MainMenuCallback(action=MainMenuAction.STICKER).pack(),
         MainMenuCallback(action=MainMenuAction.TEMPLATE).pack(),
+        MainMenuCallback(action=MainMenuAction.TUTORIAL).pack(),
     ]
 
     # When clicked from beneath a tutorial video, sends a fresh main menu message.

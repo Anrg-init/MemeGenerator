@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from aiogram import F, Router
+from aiogram import Bot, F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State
 from aiogram.types import CallbackQuery
 
+from memegen.handlers.start import send_tutorial
 from memegen.i18n import DEFAULT_LANGUAGE, t
 from memegen.keyboards import (
     MainMenuAction,
@@ -45,6 +46,20 @@ async def on_use_template(
             t("templates.pick_type", lang),
             reply_markup=template_type_keyboard(lang=lang),
         )
+
+
+@router.callback_query(MainMenuCallback.filter(F.action == MainMenuAction.TUTORIAL))
+async def on_menu_watch_tutorial(
+    callback: CallbackQuery,
+    state: FSMContext,
+    bot: Bot | None = None,
+    lang: str = DEFAULT_LANGUAGE,
+) -> None:
+    """Send the tutorial video when the 5th Main Menu button is pressed."""
+    await state.clear()
+    await callback.answer()
+    if callback.message is not None:
+        await send_tutorial(callback.message, bot, lang)
 
 
 @router.callback_query(MainMenuCallback.filter())

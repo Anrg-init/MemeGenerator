@@ -52,7 +52,7 @@ async def build_welcome_text(
     return t("start.welcome", lang, name=safe_name, bot_ref=bot_ref)
 
 
-async def _send_tutorial(
+async def send_tutorial(
     message: Message,
     bot: Bot | None,
     lang: str,
@@ -130,7 +130,7 @@ async def cmd_tutorial(
 ) -> None:
     """Send the tutorial video anytime on /help or /tutorial."""
     await state.clear()
-    await _send_tutorial(message, bot, lang)
+    await send_tutorial(message, bot, lang)
 
 
 @router.callback_query(StartMenuCallback.filter(F.action == StartMenuAction.CREATE))
@@ -171,4 +171,4 @@ async def on_start_watch_tutorial(
     await state.clear()
     await callback.answer()
     if callback.message is not None:
-        await _send_tutorial(callback.message, bot, lang)
+        await send_tutorial(callback.message, bot, lang)
