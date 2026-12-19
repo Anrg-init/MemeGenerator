@@ -1,0 +1,148 @@
+from __future__ import annotations
+
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, MagicMock, patch
+
+from aiogram.types import MenuButtonCommands
+
+from memegen.bot import BOT_COMMANDS, configure_bot_ui, create_dispatcher
+from memegen.handlers.start import cmd_start
+from memegen.keyboards import LanguageCallback, MainMenuAction, MainMenuCallback
+from memegen.middlewares import DbSessionMiddleware, I18nMiddleware
+
+
+async def test_cmd_start_first_time_asks_language_first() -> None:
+    message = MagicMock()
+    message.from_user = SimpleNamespace(
+        id=123456789,
+        username="new_user",
+        first_name="Ivan",
+    )
+    message.answer = AsyncMock()
+    session = AsyncMock()
+    state = AsyncMock()
+
+    with patch(
+        "memegen.handlers.start.upsert_user",
+        new_callable=AsyncMock,
+        return_value=SimpleNamespace(id=1, language=None),
+    ):
+        await cmd_start(message, session, state)
+
+    state.clear.assert_awaited_once()
+    message.answer.assert_awaited_once()
+    assert message.answer.call_args.args[0] == "Choose your language:"
+    markup = message.answer.call_args.kwargs["reply_markup"]
+    buttons = [btn for row in markup.inline_keyboard for btn in row]
+    assert len(buttons) == 12
+    assert LanguageCallback.unpack(buttons[0].callback_data).source == "start"
+
+
+async def test_cmd_start_registers_user_and_replies_with_4_buttons() -> None:
+    message = MagicMock()
+    message.from_user = SimpleNamespace(
+        id=123456789,
+        username="meme_user",
+        first_name="Alex <script>",
+    )
+    message.answer = AsyncMock()
+    session = AsyncMock()
+    state = AsyncMock()
+
+    with patch(
+        "memegen.handlers.start.upsert_user",
+        new_callable=AsyncMock,
+        return_value=SimpleNamespace(id=1, language="en"),
+    ) as mock_upsert:
+        await cmd_start(message, session, state)
+
+    state.clear.assert_awaited_once()
+    mock_upsert.assert_awaited_once_with(
+        session=session,
+        telegram_id=123456789,
+        username="meme_user",
+    )
+    message.answer.assert_awaited_once()
+    reply_text = message.answer.call_args.args[0]
+    assert "Hi Alex &lt;script&gt;! Welcome to MemeGenerate 👋" in reply_text
+    assert "Choose how you'd like to create a meme." in reply_text
+    assert "@MemeGenerateBot" in reply_text
+
+    markup = message.answer.call_args.kwargs["reply_markup"]
+    buttons = [btn for row in markup.inline_keyboard for btn in row]
+    assert [btn.text for btn in buttons] == [
+        "🖼 Image meme",
+        "🎞 GIF meme",
+        "😀 Sticker meme",
+        "📚 Use template",
+    ]
+    assert [btn.callback_data for btn in buttons] == [
+        MainMenuCallback(action=MainMenuAction.IMAGE).pack(),
+        MainMenuCallback(action=MainMenuAction.GIF).pack(),
+        MainMenuCallback(action=MainMenuAction.STICKER).pack(),
+        MainMenuCallback(action=MainMenuAction.TEMPLATE).pack(),
+    ]
+
+
+async def test_cmd_start_ignores_missing_from_user() -> None:
+    message = MagicMock()
+    message.from_user = None
+    message.answer = AsyncMock()
+    session = AsyncMock()
+    state = AsyncMock()
+
+    with patch("memegen.handlers.start.upsert_user", new_callable=AsyncMock) as mock_upsert:
+        await cmd_start(message, session, state)
+
+    state.clear.assert_not_awaited()
+    mock_upsert.assert_not_awaited()
+    message.answer.assert_not_awaited()
+
+
+def test_create_dispatcher_wires_router_and_middleware() -> None:
+    dp = create_dispatcher()
+    assert len(dp.sub_routers) == 1
+    assert dp.sub_routers[0].name == "root"
+    assert [r.name for r in dp.sub_routers[0].sub_routers] == [
+        "admin",
+        "start",
+        "languages",
+        "menu",
+        "templates",
+        "meme_actions",
+        "collections",
+        "inline",
+        "editor",
+    ]
+    editor_router = dp.sub_routers[0].sub_routers[-1]
+    assert [r.name for r in editor_router.sub_routers] == [
+        "editor_common",
+        "editor_image",
+        "editor_gif",
+        "editor_sticker",
+    ]
+    assert any(isinstance(m, DbSessionMiddleware) for m in dp.update.outer_middleware)
+    assert any(isinstance(m, I18nMiddleware) for m in dp.update.outer_middleware)
+
+
+async def test_configure_bot_ui_registers_commands_and_menu_button() -> None:
+    bot = MagicMock()
+    bot.set_my_commands = AsyncMock()
+    bot.set_chat_menu_button = AsyncMock()
+
+    await configure_bot_ui(bot)
+
+    assert bot.set_my_commands.await_count >= 1
+    commands = bot.set_my_commands.call_args_list[0].args[0]
+    assert [c.command for c in commands] == [
+        "start",
+        "templates",
+        "collections",
+        "languages",
+        "cancel",
+    ]
+    assert len(commands) == len(BOT_COMMANDS)
+
+    bot.set_chat_menu_button.assert_awaited_once()
+    menu_btn = bot.set_chat_menu_button.call_args.kwargs["menu_button"]
+    assert isinstance(menu_btn, MenuButtonCommands)

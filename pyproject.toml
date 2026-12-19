@@ -1,0 +1,35 @@
+[project]
+name = "memegen"
+version = "0.1.0"
+description = "Telegram Meme Bot (MVP)"
+readme = "README.md"
+authors = [
+    { name = "anrg-init", email = "electronicdm565@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.15.0",
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "ffprobe>=0.5",
+    "pillow>=13.0.0",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+]
+
+[project.scripts]
+memegen = "memegen:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
