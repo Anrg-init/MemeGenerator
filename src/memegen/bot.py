@@ -14,6 +14,7 @@ from aiogram.types import BotCommand, MenuButtonCommands
 from memegen.config import settings
 from memegen.db.session import check_db_connection, dispose_engine
 from memegen.handlers import root_router
+from memegen.handlers.languages import build_commands_for_lang
 from memegen.i18n import DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, t
 from memegen.middlewares import DbSessionMiddleware, I18nMiddleware
 from memegen.services.log_buffer import install_log_buffer
@@ -22,13 +23,7 @@ logger = logging.getLogger(__name__)
 
 
 def _commands_for_lang(lang: str) -> list[BotCommand]:
-    return [
-        BotCommand(command="start", description=t("cmd.start", lang)),
-        BotCommand(command="templates", description=t("cmd.templates", lang)),
-        BotCommand(command="collections", description=t("cmd.collections", lang)),
-        BotCommand(command="languages", description=t("cmd.languages", lang)),
-        BotCommand(command="cancel", description=t("cmd.cancel", lang)),
-    ]
+    return build_commands_for_lang(lang)
 
 
 BOT_COMMANDS: tuple[BotCommand, ...] = tuple(_commands_for_lang(DEFAULT_LANGUAGE))

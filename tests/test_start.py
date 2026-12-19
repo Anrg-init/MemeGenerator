@@ -158,6 +158,7 @@ async def test_configure_bot_ui_registers_commands_and_menu_button() -> None:
         "templates",
         "collections",
         "languages",
+        "help",
         "cancel",
     ]
     assert len(commands) == len(BOT_COMMANDS)

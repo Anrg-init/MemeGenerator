@@ -7,6 +7,7 @@
   "cmd.templates": "Шаблоны картинок и GIF",
   "cmd.collections": "Мои коллекции",
   "cmd.languages": "Сменить язык бота",
+  "cmd.help": "Обучение и помощь",
   "cmd.cancel": "Отменить текущее действие",
 
   "language.choose": "Выберите язык:",

@@ -38,6 +38,7 @@ def build_commands_for_lang(lang: str) -> list[BotCommand]:
         BotCommand(command="templates", description=t("cmd.templates", lang)),
         BotCommand(command="collections", description=t("cmd.collections", lang)),
         BotCommand(command="languages", description=t("cmd.languages", lang)),
+        BotCommand(command="help", description=t("cmd.help", lang)),
         BotCommand(command="cancel", description=t("cmd.cancel", lang)),
     ]
 

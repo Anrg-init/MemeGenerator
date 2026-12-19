@@ -7,6 +7,7 @@
   "cmd.templates": "Jelajahi template gambar & GIF",
   "cmd.collections": "Lihat & kelola koleksi",
   "cmd.languages": "Ubah bahasa bot",
+  "cmd.help": "Lihat tutorial & bantuan",
   "cmd.cancel": "Batalkan aksi saat ini",
 
   "language.choose": "Pilih bahasamu:",

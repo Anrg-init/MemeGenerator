@@ -7,6 +7,7 @@
   "cmd.templates": "Explora plantilles d'imatge i GIF",
   "cmd.collections": "Consulta i gestiona col·leccions",
   "cmd.languages": "Canvia l'idioma del bot",
+  "cmd.help": "Veure tutorial i ajuda",
   "cmd.cancel": "Cancel·la l'acció actual",
 
   "language.choose": "Tria el teu idioma:",

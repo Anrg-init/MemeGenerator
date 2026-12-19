@@ -121,14 +121,14 @@ async def cmd_start(
     )
 
 
-@router.message(Command("tutorial"))
+@router.message(Command("help", "tutorial"))
 async def cmd_tutorial(
     message: Message,
     state: FSMContext,
     bot: Bot | None = None,
     lang: str = DEFAULT_LANGUAGE,
 ) -> None:
-    """Send the tutorial video anytime on /tutorial."""
+    """Send the tutorial video anytime on /help or /tutorial."""
     await state.clear()
     await _send_tutorial(message, bot, lang)
 

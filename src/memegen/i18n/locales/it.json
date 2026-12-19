@@ -7,6 +7,7 @@
   "cmd.templates": "Sfoglia template immagini e GIF",
   "cmd.collections": "Visualizza e gestisci raccolte",
   "cmd.languages": "Cambia la lingua del bot",
+  "cmd.help": "Guarda tutorial e aiuto",
   "cmd.cancel": "Annulla l'azione corrente",
 
   "language.choose": "Scegli la tua lingua:",
