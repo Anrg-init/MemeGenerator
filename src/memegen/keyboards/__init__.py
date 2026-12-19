@@ -8,7 +8,15 @@ from memegen.keyboards.collections import (
     collections_list_keyboard,
 )
 from memegen.keyboards.languages import LanguageCallback, language_keyboard
-from memegen.keyboards.main_menu import MainMenuAction, MainMenuCallback, main_menu_keyboard
+from memegen.keyboards.main_menu import (
+    MainMenuAction,
+    MainMenuCallback,
+    StartMenuAction,
+    StartMenuCallback,
+    main_menu_keyboard,
+    onboarding_keyboard,
+    tutorial_after_keyboard,
+)
 from memegen.keyboards.meme_actions import (
     MemeAction,
     MemeActionCallback,
@@ -31,6 +39,8 @@ __all__ = [
     "MainMenuCallback",
     "MemeAction",
     "MemeActionCallback",
+    "StartMenuAction",
+    "StartMenuCallback",
     "TemplateAction",
     "TemplateCallback",
     "admin_dashboard_keyboard",
@@ -41,6 +51,8 @@ __all__ = [
     "language_keyboard",
     "main_menu_keyboard",
     "meme_actions_keyboard",
+    "onboarding_keyboard",
     "template_browser_keyboard",
     "template_type_keyboard",
+    "tutorial_after_keyboard",
 ]

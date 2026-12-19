@@ -154,7 +154,7 @@ async def test_cmd_languages_and_selection_flow() -> None:
     assert "@MemeGenerateBot" in text
     menu_kb = cb.message.edit_text.call_args.kwargs["reply_markup"]
     menu_labels = [b.text for row in menu_kb.inline_keyboard for b in row]
-    assert "🖼 Мем-картинка" in menu_labels
+    assert menu_labels == ["🎨 Создать мем", "🎬 Смотреть обучение"]
 
 
 def test_start_welcome_renders_across_all_12_languages() -> None:

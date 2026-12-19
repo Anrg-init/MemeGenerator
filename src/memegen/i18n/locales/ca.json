@@ -16,6 +16,11 @@
 
   "start.welcome": "Hola, {name}! Benvingut a MemeGenerate 👋\n\nTria com vols crear un mem.\n\nConsell: desa els teus mems preferits i fes-los servir a qualsevol xat escrivint {bot_ref}.",
 
+  "start.btn.create_meme": "🎨 Crear Mem",
+  "start.btn.watch_tutorial": "🎬 Veure Tutorial",
+  "tutorial.caption": "🎬 Breu vídeo guia: com crear, desar com a favorit i enviar mems a qualsevol xat amb {bot_ref}.\n\nToca 🎨 Crear Mem quan estiguis a punt!",
+  "tutorial.unavailable": "El vídeo tutorial no està disponible temporalment. Toca 🎨 Crear Mem a sota per començar!",
+
   "menu.choose": "Tria com vols crear un mem:",
   "menu.btn.image": "🖼 Mem d'imatge",
   "menu.btn.gif": "🎞 Mem GIF",

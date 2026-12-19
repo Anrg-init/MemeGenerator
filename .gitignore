@@ -17,5 +17,6 @@ wheels/
 # Media / temporary files
 tmp/
 memes/
+*.mp4
 *.log
 .pytest_cache/

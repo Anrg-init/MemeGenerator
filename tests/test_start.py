@@ -6,8 +6,19 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from aiogram.types import MenuButtonCommands
 
 from memegen.bot import BOT_COMMANDS, configure_bot_ui, create_dispatcher
-from memegen.handlers.start import cmd_start
-from memegen.keyboards import LanguageCallback, MainMenuAction, MainMenuCallback
+from memegen.handlers.start import (
+    cmd_start,
+    cmd_tutorial,
+    on_start_create_meme,
+    on_start_watch_tutorial,
+)
+from memegen.keyboards import (
+    LanguageCallback,
+    MainMenuAction,
+    MainMenuCallback,
+    StartMenuAction,
+    StartMenuCallback,
+)
 from memegen.middlewares import DbSessionMiddleware, I18nMiddleware
 
 
@@ -207,3 +218,70 @@ async def test_configure_bot_ui_skips_unchanged_metadata() -> None:
     bot.set_my_name.assert_not_awaited()
     bot.set_my_short_description.assert_not_awaited()
     bot.set_my_description.assert_not_awaited()
+
+
+async def test_onboarding_create_meme_opens_main_menu() -> None:
+    cb = MagicMock()
+    cb.from_user = SimpleNamespace(id=1, first_name="Anrg")
+    cb.answer = AsyncMock()
+    cb.message = MagicMock()
+    cb.message.video = None
+    cb.message.edit_text = AsyncMock()
+    cb.message.answer = AsyncMock()
+    state = AsyncMock()
+
+    await on_start_create_meme(cb, state, bot=None, lang="en")
+    state.clear.assert_awaited_once()
+    cb.answer.assert_awaited_once()
+    cb.message.edit_text.assert_awaited_once()
+    markup = cb.message.edit_text.call_args.kwargs["reply_markup"]
+    buttons = [btn for row in markup.inline_keyboard for btn in row]
+    assert [btn.callback_data for btn in buttons] == [
+        MainMenuCallback(action=MainMenuAction.IMAGE).pack(),
+        MainMenuCallback(action=MainMenuAction.GIF).pack(),
+        MainMenuCallback(action=MainMenuAction.STICKER).pack(),
+        MainMenuCallback(action=MainMenuAction.TEMPLATE).pack(),
+    ]
+
+    # When clicked from beneath a tutorial video, sends a fresh main menu message.
+    cb2 = MagicMock()
+    cb2.from_user = SimpleNamespace(id=1, first_name="Anrg")
+    cb2.answer = AsyncMock()
+    cb2.message = MagicMock()
+    cb2.message.video = SimpleNamespace(file_id="vid_1")
+    cb2.message.answer = AsyncMock()
+    await on_start_create_meme(cb2, state, bot=None, lang="en")
+    cb2.message.answer.assert_awaited_once()
+
+
+async def test_watch_tutorial_sends_video_and_fallback() -> None:
+    cb = MagicMock()
+    cb.answer = AsyncMock()
+    cb.message = MagicMock()
+    cb.message.answer_video = AsyncMock()
+    cb.message.answer = AsyncMock()
+    state = AsyncMock()
+
+    with patch("memegen.handlers.start.settings") as mock_settings:
+        mock_settings.tutorial_video_file_id = "BAACAgIAAxkBAAI_tutorial"
+        await on_start_watch_tutorial(cb, state, bot=None, lang="en")
+
+    cb.message.answer_video.assert_awaited_once()
+    kwargs = cb.message.answer_video.call_args.kwargs
+    assert kwargs["video"] == "BAACAgIAAxkBAAI_tutorial"
+    assert kwargs["supports_streaming"] is True
+    assert "@MemeGenerateBot" in kwargs["caption"]
+    btn = kwargs["reply_markup"].inline_keyboard[0][0]
+    assert StartMenuCallback.unpack(btn.callback_data).action == StartMenuAction.CREATE
+
+    # Fallback when file_id is missing
+    msg = MagicMock()
+    msg.answer_video = AsyncMock()
+    msg.answer = AsyncMock()
+    with patch("memegen.handlers.start.settings") as mock_settings:
+        mock_settings.tutorial_video_file_id = ""
+        await cmd_tutorial(msg, state, bot=None, lang="en")
+
+    msg.answer_video.assert_not_awaited()
+    msg.answer.assert_awaited_once()
+    assert "temporarily unavailable" in msg.answer.call_args.args[0]

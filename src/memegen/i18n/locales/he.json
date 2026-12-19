@@ -16,6 +16,11 @@
 
   "start.welcome": "היי {name}! ברוך הבא ל-MemeGenerate 👋\n\nבחר איך תרצה ליצור מם.\n\nטיפ: שמור את הממים המועדפים שלך והשתמש בהם בכל צ'אט על ידי הקלדת {bot_ref}.",
 
+  "start.btn.create_meme": "🎨 צור מם",
+  "start.btn.watch_tutorial": "🎬 צפה במדריך",
+  "tutorial.caption": "🎬 מדריך וידאו קצר: איך ליצור, לשמור למועדפים ולשלוח ממים בכל צ'אט עם {bot_ref}.\n\nלחץ על 🎨 צור מם כשתהיה מוכן!",
+  "tutorial.unavailable": "סרטון ההדרכה אינו זמין כרגע. לחץ על 🎨 צור מם למטה כדי להתחיל!",
+
   "menu.choose": "בחר איך תרצה ליצור מם:",
   "menu.btn.image": "🖼 מם תמונה",
   "menu.btn.gif": "🎞 מם GIF",

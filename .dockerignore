@@ -5,6 +5,7 @@
 .env.*
 !.env.example
 memes
+*.mp4
 tmp
 *.log
 .pytest_cache

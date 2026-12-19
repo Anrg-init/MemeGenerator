@@ -17,7 +17,12 @@ from memegen.i18n import (
     normalize_language,
     t,
 )
-from memegen.keyboards import LanguageCallback, language_keyboard, main_menu_keyboard
+from memegen.keyboards import (
+    LanguageCallback,
+    language_keyboard,
+    main_menu_keyboard,
+    onboarding_keyboard,
+)
 from memegen.repositories.users import set_user_language
 from memegen.services.lang_cache import set_cached_language
 
@@ -123,13 +128,13 @@ async def on_language_selected(
 
     if callback_data.source == "start":
         text = await build_welcome_text(bot, callback.from_user.first_name, code)
+        kb = onboarding_keyboard(lang=code)
     else:
         text = (
             f"{t('language.updated', code, language=option.label)}\n\n"
             f"{t('menu.choose', code)}"
         )
-
-    kb = main_menu_keyboard(lang=code)
+        kb = main_menu_keyboard(lang=code)
     try:
         await callback.message.edit_text(text, reply_markup=kb)
     except TelegramBadRequest:

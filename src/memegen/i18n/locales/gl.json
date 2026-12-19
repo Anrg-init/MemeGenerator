@@ -16,6 +16,11 @@
 
   "start.welcome": "Ola, {name}! Benvido a MemeGenerate 👋\n\nEscolle como che gustaría crear un meme.\n\nConsello: garda os teus memes favoritos e úsaos en calquera chat escribindo {bot_ref}.",
 
+  "start.btn.create_meme": "🎨 Crear Meme",
+  "start.btn.watch_tutorial": "🎬 Ver Titorial",
+  "tutorial.caption": "🎬 Guía rápida en vídeo: como crear, gardar nos favoritos e enviar memes en calquera chat con {bot_ref}.\n\nToca 🎨 Crear Meme cando esteas listo!",
+  "tutorial.unavailable": "O vídeo titorial non está dispoñible temporalmente. Toca 🎨 Crear Meme abaixo para comezar!",
+
   "menu.choose": "Escolle como queres crear un meme:",
   "menu.btn.image": "🖼 Meme de imaxe",
   "menu.btn.gif": "🎞 Meme GIF",

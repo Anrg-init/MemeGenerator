@@ -64,6 +64,7 @@ class Settings(BaseSettings):
     bot_token: str = ""
     template_seed_chat_id: int | None = None
     admin_telegram_ids: str = ""
+    tutorial_video_file_id: str = ""
 
     @property
     def admin_ids(self) -> frozenset[int]:

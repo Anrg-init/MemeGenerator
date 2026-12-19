@@ -16,6 +16,11 @@
 
   "start.welcome": "Hai {name}! Selamat datang di MemeGenerate 👋\n\nPilih cara kamu ingin membuat meme.\n\nTips: Simpan meme favoritmu dan gunakan di chat mana saja dengan mengetik {bot_ref}.",
 
+  "start.btn.create_meme": "🎨 Buat Meme",
+  "start.btn.watch_tutorial": "🎬 Tonton Tutorial",
+  "tutorial.caption": "🎬 Panduan singkat: cara membuat, memfavoritkan, dan mengirim meme di chat mana saja dengan {bot_ref}.\n\nKetuk 🎨 Buat Meme saat siap!",
+  "tutorial.unavailable": "Video tutorial sedang tidak tersedia. Ketuk 🎨 Buat Meme di bawah untuk mulai!",
+
   "menu.choose": "Pilih cara membuat meme:",
   "menu.btn.image": "🖼 Meme gambar",
   "menu.btn.gif": "🎞 Meme GIF",
