@@ -129,6 +129,14 @@ async def test_configure_bot_ui_registers_commands_and_menu_button() -> None:
     bot = MagicMock()
     bot.set_my_commands = AsyncMock()
     bot.set_chat_menu_button = AsyncMock()
+    bot.get_my_name = AsyncMock(return_value=SimpleNamespace(name=""))
+    bot.set_my_name = AsyncMock()
+    bot.get_my_short_description = AsyncMock(
+        return_value=SimpleNamespace(short_description="")
+    )
+    bot.set_my_short_description = AsyncMock()
+    bot.get_my_description = AsyncMock(return_value=SimpleNamespace(description=""))
+    bot.set_my_description = AsyncMock()
 
     await configure_bot_ui(bot)
 
@@ -146,3 +154,56 @@ async def test_configure_bot_ui_registers_commands_and_menu_button() -> None:
     bot.set_chat_menu_button.assert_awaited_once()
     menu_btn = bot.set_chat_menu_button.call_args.kwargs["menu_button"]
     assert isinstance(menu_btn, MenuButtonCommands)
+
+    assert bot.set_my_name.await_count == 12
+    assert bot.set_my_short_description.await_count == 12
+    assert bot.set_my_description.await_count == 12
+    assert bot.set_my_name.call_args_list[0].kwargs["language_code"] is None
+    localized_codes = {
+        call.kwargs["language_code"] for call in bot.set_my_description.call_args_list[1:]
+    }
+    assert localized_codes == {
+        "ru",
+        "pt",
+        "es",
+        "id",
+        "it",
+        "de",
+        "kk",
+        "ca",
+        "gl",
+        "he",
+        "fa",
+    }
+
+
+async def test_configure_bot_ui_skips_unchanged_metadata() -> None:
+    from memegen.i18n import t
+
+    bot = MagicMock()
+    bot.set_my_commands = AsyncMock()
+    bot.set_chat_menu_button = AsyncMock()
+    bot.get_my_name = AsyncMock(
+        side_effect=lambda language_code=None: SimpleNamespace(
+            name=t("bot.name", language_code or "en")
+        )
+    )
+    bot.set_my_name = AsyncMock()
+    bot.get_my_short_description = AsyncMock(
+        side_effect=lambda language_code=None: SimpleNamespace(
+            short_description=t("bot.short_description", language_code or "en")
+        )
+    )
+    bot.set_my_short_description = AsyncMock()
+    bot.get_my_description = AsyncMock(
+        side_effect=lambda language_code=None: SimpleNamespace(
+            description=t("bot.description", language_code or "en")
+        )
+    )
+    bot.set_my_description = AsyncMock()
+
+    await configure_bot_ui(bot)
+
+    bot.set_my_name.assert_not_awaited()
+    bot.set_my_short_description.assert_not_awaited()
+    bot.set_my_description.assert_not_awaited()

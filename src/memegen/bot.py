@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import asyncio
 import logging
+from collections.abc import Awaitable, Callable
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
+from aiogram.exceptions import TelegramRetryAfter
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.types import BotCommand, MenuButtonCommands
 
@@ -31,10 +34,85 @@ def _commands_for_lang(lang: str) -> list[BotCommand]:
 BOT_COMMANDS: tuple[BotCommand, ...] = tuple(_commands_for_lang(DEFAULT_LANGUAGE))
 
 
+async def _sync_localized_field(
+    *,
+    label: str,
+    desired: str,
+    language_code: str | None,
+    getter: Callable[..., Awaitable[object]],
+    setter: Callable[..., Awaitable[object]],
+    attr: str,
+) -> None:
+    """Update a single Telegram bot profile field only when it differs from `desired`."""
+    try:
+        current = await getter(language_code=language_code)
+        if getattr(current, attr, None) == desired:
+            return
+    except Exception:
+        pass
+
+    for attempt in range(2):
+        try:
+            await setter(desired, language_code=language_code)
+            await asyncio.sleep(0.05)
+            return
+        except TelegramRetryAfter as exc:
+            if attempt == 0:
+                await asyncio.sleep(min(float(exc.retry_after) + 0.5, 15.0))
+            else:
+                logger.warning(
+                    "Rate-limited updating %s for %s",
+                    label,
+                    language_code or "default",
+                )
+        except Exception as exc:
+            logger.debug(
+                "Skipping %s registration for %s: %s",
+                label,
+                language_code or "default",
+                exc,
+            )
+            return
+
+
+async def _configure_bot_metadata(bot: Bot, locale_code: str, tg_code: str | None) -> None:
+    """Register localized name, short description (About), and description."""
+    fields: tuple[
+        tuple[str, str, Callable[..., Awaitable[object]], Callable[..., Awaitable[object]], str],
+        ...,
+    ] = (
+        ("name", t("bot.name", locale_code), bot.get_my_name, bot.set_my_name, "name"),
+        (
+            "short_description",
+            t("bot.short_description", locale_code),
+            bot.get_my_short_description,
+            bot.set_my_short_description,
+            "short_description",
+        ),
+        (
+            "description",
+            t("bot.description", locale_code),
+            bot.get_my_description,
+            bot.set_my_description,
+            "description",
+        ),
+    )
+    for label, desired, getter, setter, attr in fields:
+        await _sync_localized_field(
+            label=label,
+            desired=desired,
+            language_code=tg_code,
+            getter=getter,
+            setter=setter,
+            attr=attr,
+        )
+
+
 async def configure_bot_ui(bot: Bot) -> None:
-    """Register the Telegram command sidebar / menu button (with localized sets)."""
+    """Register localized sidebar commands, menu button, and bot profile metadata."""
     await bot.set_my_commands(list(BOT_COMMANDS))
     await bot.set_chat_menu_button(menu_button=MenuButtonCommands())
+    await _configure_bot_metadata(bot, DEFAULT_LANGUAGE, None)
 
     seen_tg_codes: set[str] = {DEFAULT_LANGUAGE}
     for opt in SUPPORTED_LANGUAGES:
@@ -48,6 +126,7 @@ async def configure_bot_ui(bot: Bot) -> None:
             )
         except Exception:
             logger.debug("Skipping global command registration for %s", opt.telegram_code)
+        await _configure_bot_metadata(bot, opt.code, opt.telegram_code)
 
 
 def create_bot() -> Bot:

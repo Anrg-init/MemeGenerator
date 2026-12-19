@@ -1,4 +1,8 @@
 {
+  "bot.name": "MemeGenerate - Criar e Enviar Memes",
+  "bot.short_description": "Crie memes grátis com suas imagens, GIFs e figurinhas. Salve favoritos e envie em qualquer chat.",
+  "bot.description": "Faça memes em segundos 😂\n\n• Adicione texto às suas imagens, GIFs e figurinhas\n• Escolha um modelo pronto se não tiver imagem\n• Salve seus favoritos e envie em qualquer chat pelo modo inline\n\nToque em Iniciar para começar.",
+
   "cmd.start": "Menu principal e criar meme",
   "cmd.templates": "Explorar modelos de imagem e GIF",
   "cmd.collections": "Ver e gerenciar coleções",

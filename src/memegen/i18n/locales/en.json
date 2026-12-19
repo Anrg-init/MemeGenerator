@@ -1,4 +1,8 @@
 {
+  "bot.name": "MemeGenerate - Create & Send Memes",
+  "bot.short_description": "Create free memes from your images, GIFs & stickers. Save favorites and send them in any chat.",
+  "bot.description": "Make memes in seconds 😂\n\n• Add text to your images, GIFs and stickers\n• Pick a ready-made template if you have no image\n• Save your favorites and send them in any chat through inline mode\n\nPress Start to begin.",
+
   "cmd.start": "Main menu & create a meme",
   "cmd.templates": "Browse image & GIF templates",
   "cmd.collections": "View & manage your collections",

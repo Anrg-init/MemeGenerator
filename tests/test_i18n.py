@@ -76,6 +76,15 @@ def test_all_12_locales_exist_with_complete_keys_and_placeholders() -> None:
                 catalog[DEFAULT_LANGUAGE][key]
             ), f"Placeholder mismatch for {opt.code}.{key}"
 
+        # Enforce Telegram Bot API character limits for localized metadata.
+        assert len(parsed["bot.name"]) <= 64, f"bot.name too long in {opt.code}"
+        assert len(parsed["bot.short_description"]) <= 120, (
+            f"bot.short_description too long in {opt.code}"
+        )
+        assert len(parsed["bot.description"]) <= 512, (
+            f"bot.description too long in {opt.code}"
+        )
+
 
 def test_language_normalization_and_english_fallback() -> None:
     assert normalize_language(None) == "en"

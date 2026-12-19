@@ -1,4 +1,8 @@
 {
+  "bot.name": "MemeGenerate - Buat & Kirim Meme",
+  "bot.short_description": "Buat meme gratis dari gambar, GIF & stiker. Simpan favorit dan kirim di chat mana saja.",
+  "bot.description": "Buat meme dalam hitungan detik 😂\n\n• Tambah teks ke gambar, GIF, dan stiker\n• Pilih template siap pakai jika belum ada gambar\n• Simpan favorit dan kirim di chat mana saja lewat mode inline\n\nTekan Mulai untuk mulai.",
+
   "cmd.start": "Menu utama & buat meme",
   "cmd.templates": "Jelajahi template gambar & GIF",
   "cmd.collections": "Lihat & kelola koleksi",
