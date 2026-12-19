@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 
-# Install ffmpeg (includes ffprobe) for GIF and video sticker rendering.
+# Install ffmpeg (includes ffprobe) and libfribidi0 (for Pillow raqm Hindi/RTL/ZWJ shaping).
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg \
+    && apt-get install -y --no-install-recommends ffmpeg libfribidi0 \
     && rm -rf /var/lib/apt/lists/*
 
 # Install uv matching pyproject.toml / uv.lock.
