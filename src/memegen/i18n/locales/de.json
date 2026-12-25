@@ -31,7 +31,7 @@
   "menu.prompt.gif": "Sende mir ein GIF für dein Meme.",
   "menu.prompt.sticker": "Sende mir einen Sticker, ein Foto oder ein GIF für ein Sticker-Meme.",
 
-  "editor.text_prompt": "Alles klar! Sende jetzt den Text für dein Meme.\n• Einfacher Text steht oben (Standard)\n• Nutze | für oben & unten (z. B. <code>Oben | Unten</code> oder <code>| Unten</code>)\n\nSende /cancel zum Abbrechen.",
+  "editor.text_prompt": "Sende jetzt deinen Meme-Text ✍️\n\nSo schreibst du ihn:\n• Nur oben:  Montagsstimmung\n• Oben & unten:  Montagsstimmung | Brauche Kaffee\n• Nur unten:  | Brauche Kaffee\n\nTippe /cancel zum Abbrechen.",
   "editor.generating": "⏳ Dein Meme wird erstellt...",
   "editor.caption": "Tippe ⭐ zum Speichern — nur Favoriten erscheinen in jedem Chat, wenn du {bot_ref} eingibst.",
   "editor.caption_bot_fallback": "diesen Bot",

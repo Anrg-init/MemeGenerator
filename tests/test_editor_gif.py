@@ -40,7 +40,7 @@ async def test_on_gif_animation_stores_file_id_and_prompts_text() -> None:
 
     state.update_data.assert_awaited_once_with(source_file_id="anim_123", source_ext=".mp4")
     state.set_state.assert_awaited_once_with(EditorStates.waiting_gif_text)
-    assert "send the text" in msg.answer.call_args.args[0].lower()
+    assert "send your meme text" in msg.answer.call_args.args[0].lower()
 
 
 async def test_on_gif_animation_rejects_oversized_and_long_duration() -> None:

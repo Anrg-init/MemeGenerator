@@ -48,7 +48,7 @@ async def test_on_image_photo_stores_largest_file_id_in_fsm() -> None:
 
     state.update_data.assert_awaited_once_with(source_file_id="large_id")
     state.set_state.assert_awaited_once_with(EditorStates.waiting_image_text)
-    assert "send the text" in message.answer.call_args.args[0].lower()
+    assert "send your meme text" in message.answer.call_args.args[0].lower()
 
 
 async def test_on_image_document_accepts_png_and_rejects_gif() -> None:

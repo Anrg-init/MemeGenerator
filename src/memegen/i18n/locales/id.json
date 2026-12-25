@@ -31,7 +31,7 @@
   "menu.prompt.gif": "Kirimkan GIF untuk membuat meme.",
   "menu.prompt.sticker": "Kirim stiker, foto, atau GIF untuk membuat meme stiker.",
 
-  "editor.text_prompt": "Siap! Sekarang kirim teks untuk mememu.\n• Teks tunggal ditaruh di atas (default)\n• Gunakan | untuk atas & bawah (mis. <code>Atas | Bawah</code> atau <code>| Bawah</code>)\n\nKirim /cancel untuk batal.",
+  "editor.text_prompt": "Sekarang kirim teks mememu ✍️\n\nCara menulis:\n• Atas saja:  Hari Senin\n• Atas & bawah:  Hari Senin | Butuh kopi\n• Bawah saja:  | Butuh kopi\n\nKetuk /cancel untuk batal.",
   "editor.generating": "⏳ Membuat meme kamu...",
   "editor.caption": "Ketuk ⭐ untuk menyimpan — hanya meme favorit yang muncul di chat mana pun saat mengetik {bot_ref}.",
   "editor.caption_bot_fallback": "bot ini",

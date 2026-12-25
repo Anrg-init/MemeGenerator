@@ -31,7 +31,7 @@
   "menu.prompt.gif": "Send me a GIF to make a meme.",
   "menu.prompt.sticker": "Send me any sticker, photo, or GIF to make a sticker meme.",
 
-  "editor.text_prompt": "Got it! Now send the text for your meme.\n• Single text goes at the top (default)\n• Use | for top &amp; bottom (e.g. <code>Top | Bottom</code> or <code>| Bottom</code>)\n\nSend /cancel to cancel.",
+  "editor.text_prompt": "Now send your meme text ✍️\n\nHow to write it:\n• Top only:  Monday mood\n• Top & bottom:  Monday mood | Need coffee\n• Bottom only:  | Need coffee\n\nTap /cancel to cancel.",
   "editor.generating": "⏳ Generating your meme...",
   "editor.caption": "Tap ⭐ to save — Only favorite memes appear in any chat when you type {bot_ref}.",
   "editor.caption_bot_fallback": "this bot",

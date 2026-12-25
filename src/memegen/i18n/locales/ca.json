@@ -31,7 +31,7 @@
   "menu.prompt.gif": "Envia'm un GIF per fer un mem.",
   "menu.prompt.sticker": "Envia'm un sticker, foto o GIF per fer un sticker mem.",
 
-  "editor.text_prompt": "Fet! Ara envia el text del teu mem.\n• El text simple va a dalt (per defecte)\n• Fes servir | per dalt i baix (ex. <code>Dalt | Baix</code> o <code>| Baix</code>)\n\nEnvia /cancel per cancel·lar.",
+  "editor.text_prompt": "Ara envia el text del teu mem ✍️\n\nCom escriure'l:\n• Només a dalt:  Mode dilluns\n• Dalt i baix:  Mode dilluns | Necessito cafè\n• Només a baix:  | Necessito cafè\n\nToca /cancel per cancel·lar.",
   "editor.generating": "⏳ Generant el teu mem...",
   "editor.caption": "Toca ⭐ per desar — només els mems preferits apareixen a qualsevol xat en escriure {bot_ref}.",
   "editor.caption_bot_fallback": "aquest bot",

@@ -14,7 +14,6 @@ from memegen.keyboards.main_menu import (
     StartMenuAction,
     StartMenuCallback,
     main_menu_keyboard,
-    onboarding_keyboard,
     tutorial_after_keyboard,
 )
 from memegen.keyboards.meme_actions import (
@@ -51,7 +50,6 @@ __all__ = [
     "language_keyboard",
     "main_menu_keyboard",
     "meme_actions_keyboard",
-    "onboarding_keyboard",
     "template_browser_keyboard",
     "template_type_keyboard",
     "tutorial_after_keyboard",

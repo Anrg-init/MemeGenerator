@@ -31,7 +31,7 @@
   "menu.prompt.gif": "Envíame un GIF para hacer un meme.",
   "menu.prompt.sticker": "Envíame un sticker, foto o GIF para hacer un sticker meme.",
 
-  "editor.text_prompt": "¡Listo! Ahora envía el texto de tu meme.\n• Un texto simple va arriba (por defecto)\n• Usa | para arriba y abajo (ej. <code>Arriba | Abajo</code> o <code>| Abajo</code>)\n\nEnvía /cancel para cancelar.",
+  "editor.text_prompt": "Ahora envía el texto de tu meme ✍️\n\nCómo escribirlo:\n• Solo arriba:  Modo lunes\n• Arriba y abajo:  Modo lunes | Necesito café\n• Solo abajo:  | Necesito café\n\nToca /cancel para cancelar.",
   "editor.generating": "⏳ Generando tu meme...",
   "editor.caption": "Pulsa ⭐ para guardar — solo los memes favoritos aparecen en cualquier chat al escribir {bot_ref}.",
   "editor.caption_bot_fallback": "este bot",
